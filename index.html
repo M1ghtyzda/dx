@@ -250,7 +250,7 @@ svg text{fill:var(--muted);font-size:12px;font-family:var(--body)}
 svg.ch{display:block;max-width:100%;overflow:visible}
 svg a:focus-visible{outline-offset:0}
 .viewer circle{transition:r .15s ease-out}
-#tip{position:fixed;z-index:20;pointer-events:none;background:#05070a;border:1px solid var(--line2);border-radius:var(--r2);padding:9px 12px;font-size:13px;line-height:1.5;max-width:280px;display:none;white-space:pre-line;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#05070a;border:1px solid var(--line2);border-radius:var(--r2);padding:9px 12px;font-size:13px;line-height:1.5;display:none;white-space:pre-line;box-shadow:0 8px 24px rgba(0,0,0,.45);width:max-content;max-width:min(320px,calc(100vw - 12px))}
 #tip::first-line{font-weight:600}
 
 /* ---- heat matrices */
@@ -295,7 +295,7 @@ svg a:focus-visible{outline-offset:0}
 .chip.on{background:var(--raise);border-color:var(--line2);color:var(--fg)}
 .chip .m{font-size:13px;font-variant-numeric:tabular-nums}
 .chip:focus-within{outline:2px solid var(--acc);outline-offset:2px}.chip input:focus-visible{outline:0}
-.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:24px}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin-top:24px}
 .team{background:var(--bg);border-radius:var(--r);padding:18px 20px}
 .team h3{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;margin-bottom:8px}
 .team h3 span{font-size:14px;color:var(--muted);font-weight:400;font-family:var(--body)}
@@ -303,7 +303,20 @@ svg a:focus-visible{outline-offset:0}
 .team ul{list-style:none;padding:0}
 .team li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .team li .m{font-size:14px;font-variant-numeric:tabular-nums}
-.tgap{text-align:center;color:var(--muted);font-size:13px;min-width:96px}
+.chem{container-type:inline-size;margin-top:14px;padding-top:16px;border-top:1px solid var(--line2)}
+.chem h4{display:flex;justify-content:space-between;align-items:baseline;margin:0;font:600 16px/1.2 var(--disp)}
+.chem h4 span{font:400 14px var(--body);color:var(--muted)}.chem h4 b{color:var(--fg);font:600 18px var(--disp);margin-left:8px}
+.ring{position:relative;height:270px;margin:10px 0 12px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring g{transition:opacity .15s}
+.ring a{position:absolute;translate:-50% -50%;background:var(--raise);border:1px solid var(--line2);border-radius:var(--r2);padding:5px 10px;font-size:14px;line-height:1.3;white-space:nowrap;transition:border-color .15s,color .15s}
+.ring a::after{content:'';position:absolute;inset:-7px 0}
+@container (max-width:340px){.ring a{font-size:12px;padding:5px 7px}}@container (max-width:240px){.ring a{font-size:11px;padding:5px 4px}}
+.ring a:hover{border-color:var(--acc);text-decoration:none}
+.chem p{font-size:13px;line-height:1.5;min-height:3em}.chem p b{color:var(--fg2);font-weight:600}
+.legend .ln{width:18px;border-top:4px solid;border-radius:2px;margin-right:7px}.legend .ln.few{border-top:2px dotted #6b788b;border-radius:0}
+.teams+.legend{margin:18px 0 0}.teams+.legend[hidden]{display:none}
+.tgap{align-self:start;padding-top:96px;text-align:center;color:var(--muted);font-size:13px;min-width:96px}
 .tgap b{display:block;font:600 30px/1.2 var(--disp);color:var(--fg)}
 .gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px}
 .gl dt{font:600 17px/1.3 var(--disp);margin-bottom:4px}.gl dd{color:var(--fg2);max-width:62ch}
@@ -340,7 +353,7 @@ svg a:focus-visible{outline-offset:0}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div{padding:0 0 0 16px;border-left:1px solid var(--line)!important}.stats>div:nth-child(even){padding-left:16px}.stats>div:nth-child(odd){padding-left:0;border-left:0!important}
   .last h2{font-size:22px}.last{display:flex;flex-direction:column}.last .hd{display:contents}.last .btn{order:1;margin-top:18px}.last .report{margin-top:14px}.report{font-size:16px}.sides li{grid-template-columns:120px minmax(0,1fr) 34px 40px;gap:10px}
   .strip{grid-template-columns:116px minmax(0,1fr) 64px;gap:10px}.strip .v small{display:block;margin:0}
-  .teams{grid-template-columns:minmax(0,1fr)}.tgap{display:flex;justify-content:center;align-items:baseline;gap:8px}.tgap b{font-size:22px}
+  .teams{grid-template-columns:minmax(0,1fr)}.tgap{padding-top:0;align-self:auto;display:flex;justify-content:center;align-items:baseline;gap:8px}.tgap b{font-size:22px}
   .ranked tbody td:first-child::before{margin-right:8px;width:16px}.ranked th:first-child{padding-left:32px}
   .meter{width:30px;margin-left:8px}.spread{width:76px;margin-left:8px}.mixbar{width:140px}
   .crumbs .long{display:none}
@@ -689,22 +702,36 @@ function vMaps(){const f=document.createDocumentFragment(),s=el('section',''),cv
 // ===== balancer
 const pool=squad(3).map(a=>a.p),usual=pool.slice().sort((a,b)=>agg(b).m-agg(a).m).slice(0,10);let bs=new Set(usual),bm='',bo=[],bi=0;
 const str=(p,map,skip)=>{let s=0,n=0,t=0,c=0;M.forEach((m,i)=>{const b=m.box[p];if(!b||i===skip)return;s+=b[sb.rating];n++;if(m.m===map){t+=b[sb.rating];c++}});const o=(s+3)/(n+3);return map?(t+4*o)/(c+4):o};
-function vBalancer(){const f=document.createDocumentFragment(),s=el('section',''),chips=el('div','chips'),out=el('div','teams'),note=el('p','note'),cp=btn('ghost','','Copy teams');f.append(page('Team balancer','Tick who is playing, pick the map, and get the fairest split. Strength is the average rating, pulled toward 1.00 for players with few games and adjusted for how they do on the chosen map. Mighty and mb go on different teams as the main AWPers.'),s);
+// how two teammates have done together; `s` runs from -0.5 to 0.5 and is pulled toward zero for pairs with few matches
+const pair=(a,b)=>{const z=mates(a).find(q=>q.o===b)||{n:0,w:0};return{a,b,n:z.n,w:z.w,s:z.n?(z.w/z.n-.5)*z.n/(z.n+3):0}};
+// one team's players in a ring, with a line for every pair that has played together
+function chemistry(t){const L=t.flatMap((a,i)=>t.slice(i+1).map(b=>pair(a,b))),played=L.filter(z=>z.n),known=L.filter(z=>z.n>2).sort((x,y)=>y.s-x.s),n=L.reduce((s,z)=>s+z.n,0),w=L.reduce((s,z)=>s+z.w,0),both=z=>`${P[z.a]} and ${P[z.b]}`,rec=z=>`${z.w} of ${z.n} won`,tie=z=>{const k=known.filter(q=>Math.abs(q.s-z.s)<1e-9).length-1;return k?` (level with ${k} other pair${k>1?'s':''})`:''};
+ const at=Object.fromEntries(t.map((p,i)=>{const q=2*Math.PI*i/t.length,x=Math.sin(q);return[p,[50+30*Math.sign(x)*Math.abs(x)**.6,50-40*Math.cos(q)]]})),ring=el('div','ring'),g=sv('svg',{role:'img','aria-label':played.map(z=>`${both(z)}: ${rec(z)}`).join('. ')||'No pair here has played together yet'}),ln=[];
+ played.slice().sort((x,y)=>Math.abs(x.s)-Math.abs(y.s)).forEach(z=>{const few=z.n<3,[x1,y1]=at[z.a],[x2,y2]=at[z.b],xy={x1:x1+'%',y1:y1+'%',x2:x2+'%',y2:y2+'%'},m=sv('g',{});
+  m.append(sv('line',{...xy,style:`stroke:${few?'#6b788b':z.s>0?'var(--ok)':z.s<0?'var(--bad)':'#93a0b1'}`,'stroke-width':few?1.5:(2+16*Math.abs(z.s)).toFixed(1),'stroke-linecap':'round',...(few?{'stroke-dasharray':'2 6'}:{})}),hov(sv('line',{...xy,stroke:'transparent','stroke-width':16}),`${both(z)}\n${rec(z)} together${few?'\nToo few matches to colour':''}`));ln.push([z,m]);g.append(m)});
+ // pointing at a player leaves only their own lines bright
+ ring.append(g);t.forEach(p=>{const a=plink(p),on=v=>()=>ln.forEach(([z,m])=>m.style.opacity=v&&z.a!==p&&z.b!==p?.12:1);a.dataset.p=p;a.style.left=at[p][0]+'%';a.style.top=at[p][1]+'%';a.addEventListener('pointerenter',on(1));a.addEventListener('pointerleave',on(0));a.addEventListener('focus',on(1));a.addEventListener('blur',on(0));ring.append(a)});
+ const best=known[0],worst=known.at(-1),say=el('p','m');if(best&&best.s>0)say.append('Best pair: ',el('b','',both(best)),`, ${rec(best)}${tie(best)}. `);if(worst&&worst.s<0)say.append('Weakest: ',el('b','',both(worst)),`, ${rec(worst)}${tie(worst)}.`);
+ return el('div','chem',el('h4','','Chemistry',el('span','','Pair win rate',el('b','',n?pc(w/n):'—'))),ring,say)}
+function vBalancer(){const f=document.createDocumentFragment(),s=el('section',''),chips=el('div','chips'),out=el('div','teams'),note=el('p','note'),cp=btn('ghost','','Copy teams');f.append(page('Team balancer','Tick who is playing, pick the map, and get the fairest split. Strength is the average rating, pulled toward 1.00 for players with few games and adjusted for how they do on the chosen map. Mighty and mb go on different teams as the main AWPers. A fair split also evens out chemistry: how often teammates have won together.'),s);
  const dc=()=>{chips.replaceChildren();pool.slice().sort((a,b)=>str(b,bm)-str(a,bm)).forEach(p=>{const c=el('input','');c.type='checkbox';c.checked=bs.has(p);const l=el('label','chip'+(c.checked?' on':''),c,P[p]+' ',el('span','m',f2(str(p,bm))));c.onchange=()=>{c.checked?bs.add(p):bs.delete(p);l.classList.toggle('on',c.checked);run()};chips.append(l)})};
- const syn=(a,b)=>{const z=mates(a).find(q=>q.o===b);return z?(z.w/z.n-.5)*z.n/(z.n+3):0};
- const run=()=>{const sel=[...bs];bo=[];bi=0;if(sel.length<2){out.replaceChildren();nx.disabled=cp.disabled=true;note.textContent='Pick at least 2 players.';return}const S=Object.fromEntries(sel.map(p=>[p,str(p,bm)])),Y={};sel.forEach(a=>sel.forEach(b=>{if(a<b)Y[a+'|'+b]=syn(a,b)}));const ch=t=>{let c=0;for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++)c+=Y[Math.min(t[i],t[j])+'|'+Math.max(t[i],t[j])];return c},k=sel.length>>1;
+ const run=()=>{const sel=[...bs];bo=[];bi=0;if(sel.length<2){out.replaceChildren();key.hidden=hint.hidden=nx.disabled=cp.disabled=true;note.textContent='Pick at least 2 players.';return}key.hidden=hint.hidden=false;const S=Object.fromEntries(sel.map(p=>[p,str(p,bm)])),Y={};sel.forEach(a=>sel.forEach(b=>{if(a<b)Y[a+'|'+b]=pair(a,b).s}));const ch=t=>{let c=0;for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++)c+=Y[Math.min(t[i],t[j])+'|'+Math.max(t[i],t[j])];return c},k=sel.length>>1;
   const rec=(st,cur)=>{if(cur.length===k){if(sel.length%2===0&&!cur.includes(sel[0]))return;const B=sel.filter(p=>!cur.includes(p)),sa=cur.reduce((s,p)=>s+S[p],0),sb_=B.reduce((s,p)=>s+S[p],0),aw=AWP.filter(p=>bs.has(p));bo.push({A:cur.slice(),B,sa,sb:sb_,g:Math.abs(sa/cur.length-sb_/B.length)*k,sc:Math.abs(sa/cur.length-sb_/B.length)*k+.5*Math.abs(ch(cur)-ch(B))+(aw.length===2&&cur.includes(aw[0])===cur.includes(aw[1])?.15:0)});return}for(let i=st;i<sel.length;i++){cur.push(sel[i]);rec(i+1,cur);cur.pop()}};rec(0,[]);bo.sort((a,b)=>a.sc-b.sc);nx.disabled=cp.disabled=false;show()};
  // players slide to their new place, so it is clear who switched teams
- const spots=()=>new Map([...out.querySelectorAll('li')].map(l=>[l.dataset.p,l.getBoundingClientRect()])),slide=was=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;out.querySelectorAll('li').forEach(l=>{const a=was.get(l.dataset.p),b=l.getBoundingClientRect();if(a&&(a.left!==b.left||a.top!==b.top))l.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})})};
- const show=()=>{const o=bo[bi];if(!o)return;const was=spots();const [ta,tb]=[['Team A',o.A,o.sa],['Team B',o.B,o.sb]].map(([n,t,v])=>{const u=el('ul','');t.slice().sort((a,b)=>str(b,bm)-str(a,bm)).forEach(p=>{const l=el('li','',el('span','',P[p]+(AWP.includes(p)?' (AWP)':'')),el('span','m',f2(str(p,bm))));l.dataset.p=p;u.append(l)});return el('div','team',el('h3','',n,el('span','','Strength',el('b','',f2(v)))),u)});out.replaceChildren(ta,el('div','tgap',el('b','',f2(o.g)),'strength gap'),tb);slide(was);
+ const id=l=>l.tagName+l.dataset.p,spots=()=>new Map([...out.querySelectorAll('[data-p]')].map(l=>[id(l),l.getBoundingClientRect()])),slide=was=>{if(!was.size||matchMedia('(prefers-reduced-motion:reduce)').matches)return;out.querySelectorAll('.ring svg').forEach(g=>g.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'}));out.querySelectorAll('[data-p]').forEach(l=>{const a=was.get(id(l)),b=l.getBoundingClientRect();if(a&&(a.left!==b.left||a.top!==b.top))l.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'})})};
+ const show=()=>{const o=bo[bi];if(!o)return;const was=spots();const [ta,tb]=[['Team A',o.A,o.sa],['Team B',o.B,o.sb]].map(([n,t,v])=>{const u=el('ul','');t.slice().sort((a,b)=>str(b,bm)-str(a,bm)).forEach(p=>{const l=el('li','',el('span','',P[p]+(AWP.includes(p)?' (AWP)':'')),el('span','m',f2(str(p,bm))));l.dataset.p=p;u.append(l)});return el('div','team',el('h3','',n,el('span','','Strength',el('b','',f2(v)))),u,chemistry([...u.children].map(l=>+l.dataset.p)))});out.replaceChildren(ta,el('div','tgap',el('b','',f2(o.g)),'strength gap'),tb);slide(was);
   note.textContent=`Option ${bi+1} of ${bo.length}.${o.A.length!==o.B.length?' Odd number of players, so the teams are uneven.':''} ${bt}`};
  let hit=0;M.forEach((m,i)=>{const [a,b]=m.t.map(t=>t.reduce((s,p)=>s+str(p,m.m,i),0));hit+=(a>b)===(m.s[0]>m.s[1])});const bt=`Don’t read much into small gaps: judging each match by everyone’s other games, the stronger-looking team won ${hit} of ${M.length}.`;
+ // among this many pairs a few look special by chance, so the bar for calling one real rises with their number
+ const pairs=pool.flatMap((a,i)=>pool.slice(i+1).map(b=>pair(a,b))).filter(z=>z.n>2),sure=pairs.filter(z=>luck(z.w,z.n)<.05/pairs.length);
+ const key=el('div','legend',...[['var(--ok)','Won more than half together'],['var(--bad)','Won less than half'],['#93a0b1','Even']].map(([c,t])=>{const i=el('i','ln');i.style.borderColor=c;return el('span','',i,t)}),el('span','',el('i','ln few'),'1 or 2 matches'),el('span','','Thicker: further from even, over more matches')),
+  hint=el('p','note',`Chemistry counts all maps. ${sure.length?`More than luck: ${sure.map(z=>`${P[z.a]} and ${P[z.b]}`).join(', ')}. Treat the other lines as a hint.`:'No pair has played together enough to rule out luck yet, so treat the lines as a hint.'}`);
  const nx=btn('','','Next option'),al=btn('ghost','','Usual 10');nx.onclick=()=>{bi=(bi+1)%bo.length;show()};al.onclick=()=>{bs=new Set(usual);dc();run()};
  cp.onclick=async()=>{const o=bo[bi];if(!o)return;const t=`Team A: ${o.A.map(p=>P[p]).join(', ')}\nTeam B: ${o.B.map(p=>P[p]).join(', ')}${bm?'\nMap: '+bm:''}`;try{await navigator.clipboard.writeText(t)}catch(e){const a=el('textarea','');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy teams',1500)};
- s.append(el('div','ctl',pick('Map',[['','Any map'],...MAPS3.map(m=>[m,m])],bm,v=>{bm=v;dc();run()})),chips,el('div','row',nx,cp,al),out,note);dc();run();return f}
+ s.append(el('div','ctl',pick('Map',[['','Any map'],...MAPS3.map(m=>[m,m])],bm,v=>{bm=v;dc();run()})),chips,el('div','row',nx,cp,al),out,key,hint,note);dc();run();return f}
 function vAbout(){const f=document.createDocumentFragment(),s=el('section',''),d=el('dl','gl');f.append(page('What the stats mean','How each number on this site is worked out, and where the data comes from.'),s);[['Rating','HLTV Rating 2.1 from scope.gg. 1.00 is an average performance.'],['K/D, ADR, KAST','Kills divided by deaths. Average damage per round. Share of rounds with a kill, assist, survival or traded death.'],
  ['Win probability',`The chance that the T side wins the round, estimated from players alive, the bomb, the clock, equipment and health. It was built from ${M.reduce((s,m)=>s+(m.r?m.r.length:0),0)} of our own rounds and tested on matches it had not seen: when it said around 75%, that side won 75% of the time.`],
- ['Round swing','How much a player’s kills and deaths moved the win probability, averaged per round. The victim loses the full change. The killer gets half of it, and the other half is shared by damage dealt. A flash assist takes 15% first.'],['Opening duel','The first kill of the round. The killer won it, the victim lost it.'],['Trade kill','Killing an opponent within 5 seconds of them killing a teammate.'],['Clutch','Being the last player alive against one or more opponents.'],['Likely range',`With ${M.length} matches, part of every gap is luck. The bars under “What wins” show where the true number probably lies (95% range). Two players are called too close when their ratings in shared matches don’t clearly differ.`],
+ ['Round swing','How much a player’s kills and deaths moved the win probability, averaged per round. The victim loses the full change. The killer gets half of it, and the other half is shared by damage dealt. A flash assist takes 15% first.'],['Opening duel','The first kill of the round. The killer won it, the victim lost it.'],['Trade kill','Killing an opponent within 5 seconds of them killing a teammate.'],['Clutch','Being the last player alive against one or more opponents.'],['Chemistry','How often two players won when they were on the same team. A team’s pair win rate adds up all its pairs. A line is coloured from 3 matches together. The other three players matter too, so a good record doesn’t prove that a pair works.'],['Likely range',`With ${M.length} matches, part of every gap is luck. The bars under “What wins” show where the true number probably lies (95% range). Two players are called too close when their ratings in shared matches don’t clearly differ.`],
  ['Crosshair placement','The angle between where the crosshair pointed half a second before the first hit and where the opponent was. Lower means the crosshair was already close.'],['Rifle shots fired while still','Share of rifle shots fired at 75 units per second or slower, when rifles are accurate.'],
  ['Sources',`xplay.gg match history and scope.gg scoreboards for ${M.filter(m=>m.src!=='partial'&&!m.est).length} matches, and the match demos for ${demoN}. Ancient Night on 30 Nov was never processed by scope.gg, so its numbers come from the demo. The two matches on 3 Dec were rebuilt from this site’s earlier totals. Map badges are Valve’s, from CS:GO.`]].forEach(([a,b])=>d.append(el('div','',el('dt','',a),el('dd','',b))));s.append(d);return f}
 // ===== router
